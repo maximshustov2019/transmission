@@ -791,12 +791,10 @@ void MainWindow::refreshStatusBar(TransferStats const& stats)
     auto const mode = prefs_.get<StatsMode>(TR_KEY_statusbar_stats);
     auto const use_session_stats = mode == StatsMode::SessionRatio || mode == StatsMode::SessionTransfer;
     auto const& st = use_session_stats ? session_.getStats() : session_.getCumulativeStats();
-    ui_.statsLabel->setText(
-        mode == StatsMode::SessionTransfer || mode == StatsMode::TotalTransfer ?
-            tr("Down: %1, Up: %2")
-                .arg(Formatter::storage_to_string(st.downloadedBytes))
-                .arg(Formatter::storage_to_string(st.uploadedBytes)) :
-            tr("Ratio: %1").arg(Formatter::ratio_to_string(st.ratio)));
+        ui_.statsLabel->setText(
+        tr("Down: %1, Up: %2")
+                  .arg(Formatter::storage_to_string(st.downloadedBytes))
+                  .arg(Formatter::storage_to_string(st.uploadedBytes)));
 }
 
 void MainWindow::refreshTorrentViewHeader()
